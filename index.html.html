@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html>
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+
+<title>Shree Art's</title>
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+scroll-behavior:smooth;
+font-family:Arial;
+}
+
+body{
+background:black;
+color:white;
+overflow-x:hidden;
+}
+
+canvas{
+position:fixed;
+top:0;
+left:0;
+z-index:-1;
+}
+
+nav{
+position:fixed;
+width:100%;
+padding:20px 50px;
+display:flex;
+justify-content:space-between;
+background:rgba(0,0,0,0.7);
+backdrop-filter:blur(10px);
+z-index:100;
+}
+
+nav a{
+color:white;
+text-decoration:none;
+margin-left:20px;
+}
+
+.logo{
+font-size:28px;
+font-weight:bold;
+}
+
+section{
+padding:100px 30px;
+text-align:center;
+}
+
+.hero{
+height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+}
+
+.hero h1{
+font-size:70px;
+margin-bottom:20px;
+text-shadow:0 0 20px cyan;
+}
+
+.hero p{
+font-size:22px;
+margin-bottom:30px;
+}
+
+button{
+padding:15px 35px;
+font-size:18px;
+border:none;
+border-radius:30px;
+cursor:pointer;
+}
+
+.cards{
+display:flex;
+justify-content:center;
+gap:20px;
+flex-wrap:wrap;
+margin-top:40px;
+}
+
+.card{
+width:250px;
+padding:40px;
+border:1px solid cyan;
+border-radius:20px;
+backdrop-filter:blur(10px);
+}
+
+.gallery{
+display:flex;
+justify-content:center;
+gap:20px;
+flex-wrap:wrap;
+margin-top:40px;
+}
+
+.gallery img{
+width:320px;
+border-radius:20px;
+}
+
+.contact p{
+margin:15px;
+font-size:20px;
+}
+
+@media(max-width:768px){
+
+.hero h1{
+font-size:40px;
+}
+
+nav{
+padding:20px;
+}
+
+nav a{
+font-size:14px;
+}
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+
+<nav>
+
+<div class="logo">
+
+SHREE ART'S
+
+</div>
+
+<div>
+
+<a href="#about">About</a>
+
+<a href="#services">Services</a>
+
+<a href="#gallery">Gallery</a>
+
+<a href="#contact">Contact</a>
+
+</div>
+
+</nav>
+
+
+
+
+<section class="hero">
+
+<div>
+
+<h1>
+
+SHREE ART'S
+
+</h1>
+
+<p>
+
+LED boards • Acrylic boards • Glow Sign boards • Advertisement Boards
+
+</p>
+
+
+<a href="https://wa.me/919960016608">
+
+<button>
+
+WhatsApp
+
+</button>
+
+</a>
+
+</div>
+
+</section>
+
+
+
+
+<section id="about">
+
+<h2>
+
+About Us
+
+</h2>
+
+<br>
+
+<p>
+
+Professional signage solutions for shops,
+brands,
+and businesses.
+
+</p>
+
+</section>
+
+
+
+
+<section id="services">
+
+<h2>
+
+Our Services
+
+</h2>
+
+
+<div class="cards">
+
+<div class="card">
+
+LED Boards
+
+</div>
+
+
+<div class="card">
+
+Acrylic Boards
+
+</div>
+
+
+<div class="card">
+
+Glow Sign Boards
+
+</div>
+
+
+<div class="card">
+
+Shop Branding
+
+</div>
+
+
+</div>
+
+</section>
+
+
+
+
+<section id="gallery">
+
+<h2>
+
+Our Work
+
+</h2>
+
+
+<div class="gallery">
+
+<img src="logo (4).png">
+
+<img src="logo (2).png">
+
+<img src="logo (3).png">
+
+</div>
+
+</section>
+
+
+
+
+<section
+id="contact"
+class="contact"
+>
+
+<h2>
+
+Contact Us
+
+</h2>
+
+<p>
+
+Sambhaji Nagar , Maharashtra
+
+</p>
+
+<p>
+
++91 9960016608
+
+</p>
+
+
+<a href="https://maps.app.goo.gl/2HSiiS2MrQX1mmZ5A">
+
+<button>
+
+Visit Shop
+
+</button>
+
+</a>
+
+</section>
+
+
+
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+
+<script>
+
+const scene =
+new THREE.Scene();
+
+
+const camera =
+new THREE.PerspectiveCamera(
+
+75,
+
+window.innerWidth/window.innerHeight,
+
+0.1,
+
+1000
+
+);
+
+
+const renderer =
+new THREE.WebGLRenderer({
+
+alpha:true
+
+});
+
+
+renderer.setSize(
+
+window.innerWidth,
+
+window.innerHeight
+
+);
+
+
+document.body.appendChild(
+
+renderer.domElement
+
+);
+
+
+
+
+// 3D board
+
+const geometry =
+new THREE.BoxGeometry(
+
+5,
+
+2,
+
+0.4
+
+);
+
+
+const material =
+new THREE.MeshBasicMaterial({
+
+color:0x00ffff,
+
+wireframe:true
+
+});
+
+
+const board =
+new THREE.Mesh(
+
+geometry,
+
+material
+
+);
+
+
+scene.add(
+
+board
+
+);
+
+
+camera.position.z=7;
+
+
+
+function animate(){
+
+requestAnimationFrame(
+
+animate
+
+);
+
+
+board.rotation.y +=0.01;
+
+board.rotation.x +=0.005;
+
+
+renderer.render(
+
+scene,
+
+camera
+
+);
+
+}
+
+
+animate();
+
+</script>
+
+</body>
+</html>
